@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flower Shop</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .box {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #4CAF50;
+      margin-bottom: 30px;
+    }
+
+    .flower-card {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      overflow: hidden;
+      padding: 15px;
+    }
+
+    .flower-img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-right: 20px;
+    }
+
+    .flower-info h2 {
+      margin: 0;
+      color: #333;
+    }
+
+    .flower-info p {
+      margin: 5px 0;
+      color: #555;
+    }
+
+    .flower-info strong {
+      color: #000;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🌷 Flower Shop 🌷</h1>
+
+    {% for flower in flowers %}
+    <div class="flower-card">
+      {% if flower.image %}
+        <img src="{{ flower.image.url }}" alt="{{ flower.name }}" class="flower-img">
+      {% else %}
+        <img src="{% static 'images/no-image.png' %}" alt="No image" class="flower-img">
+      {% endif %}
+
+      <div class="flower-info">
+        <h2>{{ flower.name }}</h2>
+        <p><strong>Price:</strong> {{ flower.price }} PKR</p>
+        <p>{{ flower.description }}</p>
+
+        {% if user.is_authenticated %}
+          <form action="{% url 'add_to_cart' flower.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn">🛒 Add to Cart</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}" class="btn">Login to Add</a>
+        {% endif %}
+      </div>
+    </div>
+    {% empty %}
+      <p>No flowers found.</p>
+    {% endfor %}
+  </div>
+</body>
+</html>

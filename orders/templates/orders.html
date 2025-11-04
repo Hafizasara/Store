@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Orders</title>
+  <link rel="stylesheet" href="{% static 'products/product.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h1>🛒 Orders</h1>
+    {% for order in orders %}
+    <div class="flower-card">
+      <div class="flower-info">
+        <h2>{{ order.customer_name }}</h2>
+        <p><strong>Product:</strong> {{ order.product.name }}</p>
+        <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+        <p><strong>Address:</strong> {{ order.address }}</p>
+        <p><strong>Ordered At:</strong> {{ order.created_at }}</p>
+      </div>
+    </div>
+    {% empty %}
+      <p>No orders found.</p>
+    {% endfor %}
+  </div>
+</body>
+</html>

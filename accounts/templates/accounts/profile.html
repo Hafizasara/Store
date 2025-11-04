@@ -1,0 +1,33 @@
+{% load static %}
+{% load custom_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ request.user.username }}'s Profile</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome, {{ request.user.username }}!</h1>
+
+    <h2>Your Orders</h2>
+    {% if profile.user.checkout_set.all %}
+      <ul>
+        {% for order in profile.user.checkout_set.all %}
+          <li>
+            {{ order.product.name }} —
+            {{ order.quantity }} pcs —
+            {{ order.product.price|multiply:order.quantity }} PKR
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>You have no orders yet.</p>
+    {% endif %}
+
+    <a href="{% url 'cart' %}">Go to Cart</a> |
+    <a href="{% url 'logout' %}">Logout</a>
+  </div>
+</body>
+</html>
